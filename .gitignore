@@ -1,0 +1,5 @@
+.DS_Store
+.qoder/
+node_modules/
+dist/
+.data/

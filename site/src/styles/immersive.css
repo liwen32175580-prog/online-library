@@ -1,0 +1,84 @@
+/* The 3D world owns the screen. Existing tokens and reading components stay reusable. */
+.immersive { height: 100dvh; overflow: hidden; background: #c9dbd2; }
+.immersive .site-header { position: fixed; z-index: 12; inset: 20px 24px auto; height: 64px; padding: 0 20px; background: #f7f8efdf; backdrop-filter: blur(18px); border: 1px solid #ffffff85; border-radius: 16px; box-shadow: 0 8px 30px #243f350a; }
+.immersive .site-header nav { gap: 24px; }
+.immersive .nav-current { display: none; }
+.immersive .brand-mark { height: 38px; width: 38px; }
+.immersive .brand-name { font-size: 25px; }
+.immersive .header-note { font-size: 12px; }
+.immersive .app-layout, .immersive .main-area, .immersive .room-stage { display: contents; }
+.immersive .sidebar, .immersive .welcome, .immersive .stage-footer, .immersive .under-scene, .immersive .gentle-note { display: none; }
+.immersive .library-scene { position: fixed; inset: 0; width: 100%; height: 100dvh; margin: 0; aspect-ratio: auto; background: #c9dbd2; overflow: hidden; }
+.immersive .library-scene canvas { display: block; width: 100%; height: 100%; touch-action: none; outline-offset: -4px; }
+.immersive .stage-toolbar { position: fixed; z-index: 10; top: 100px; left: 26px; gap: 24px; align-items: center; background: #f7f8efd9; border: 1px solid #ffffff80; border-radius: 14px; padding: 12px 18px; backdrop-filter: blur(14px); }
+.immersive .room-symbol { display: inline-flex; width: 32px; height: 32px; }
+.immersive .room-heading h2 { font-size: 15px; }
+.immersive .room-heading > div > span { font-size: 12px; }
+.immersive .connection-state { font-size: 12px; background: #dfe9dc; border-radius: 30px; padding: 5px 10px; }
+.world-intro { position: fixed; z-index: 5; pointer-events: none; left: 46px; top: 210px; color: #294a3f; text-shadow: 0 1px 10px #f3f6de; transition: opacity .6s; padding: 18px; margin-left: -18px; background: linear-gradient(90deg, #f1f4e6bf, #f1f4e600); border-radius: 16px; }
+.intro-rule { display: inline-block; width: 30px; height: 1px; background: #6f8b71; margin: 0 10px 5px 0; }
+.world-intro > span { font-size: 13px; letter-spacing: 3px; }
+.world-intro h1 { font: 500 32px/1.5 var(--font-display); margin-top: 12px; max-width: 300px; }
+.world-intro p { margin-top: 12px; font-size: 14px; max-width: 260px; color: #46634e; }
+.immersive[data-inside=true] .world-intro { opacity: 0; }
+.immersive[data-moved=true] .world-intro { opacity: 0; }
+.world-help { position: fixed; z-index: 8; top: 107px; right: 28px; display: flex; gap: 8px; align-items: center; color: #3b5949; background: #f5f6e6b8; padding: 10px 16px; border-radius: 25px; font-size: 13px; pointer-events: none; }
+.world-status { position: fixed; z-index: 7; bottom: 111px; left: 50%; transform: translateX(-50%); color: #fffdf0; background: #16362991; text-shadow: 0 1px 3px #131f1a; padding: 6px 10px; border-radius: 15px; font-size: 12px; text-align: center; width: max-content; max-width: calc(100% - 28px); pointer-events: none; }
+#world-room-counts { list-style: none; padding: 0; margin: 0; text-align: left; }
+#world-room-counts li { display: grid; grid-template-columns: minmax(8em, auto) auto auto; align-items: baseline; gap: 12px; padding: 3px 7px; border-radius: 7px; }
+#world-room-counts li[data-current=true] { background: #ffffff19; }
+#world-room-counts li[data-preview=true] { background: #f3d39fe6; color: #302c20; text-shadow: none; }
+#world-room-counts strong { display: flex; align-items: center; gap: 7px; }
+.venue-lamp { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #b6eca2; box-shadow: 0 0 0 1px #233326cc, 0 0 6px #9dea8f8c; }
+.venue-lamp[data-state=full] { background: #f1ca73; box-shadow: 0 0 0 1px #4b3c24cc, 0 0 6px #f1ca7388; }
+.venue-lamp[data-state=waiting] { background: #ff9988; box-shadow: 0 0 0 1px #582e28cc, 0 0 6px #ff998888; }
+#world-room-counts small { font-size: .88em; opacity: .88; }
+#world-status-message { display: block; padding: 4px 7px; }
+.world-dock { position: fixed; z-index: 12; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #ffffff90; border-radius: 23px; background: #f4f6e6dd; backdrop-filter: blur(18px); box-shadow: 0 8px 32px #213e2b18; }
+.world-dock button { border: 0; background: none; min-width: 92px; padding: 8px 14px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; border-radius: 14px; }
+.world-dock button:hover { background: #dbe5d2; }
+.world-dock button svg { height: 22px; width: 22px; }
+.context-action { position: fixed; z-index: 12; bottom: 227px; left: 50%; transform: translateX(-50%); border-radius: 30px; padding: 12px 28px; min-height: 48px; box-shadow: 0 6px 24px #233e2d30; background: #f4f4dcec; color: #294d3b; border: 1px solid #fff9; backdrop-filter: blur(10px); }
+.world-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.avatar-label { position: absolute; top: 0; left: 0; background: #f7f6e6e8; color: #3d5547; padding: 3px 10px; font-size: 12px; white-space: nowrap; border-radius: 20px; border: 1px solid #fff8; box-shadow: 0 2px 10px #1f322c12; }
+.immersive .reading-sidebar { position: fixed; z-index: 20; right: 24px; top: 100px; bottom: 24px; width: 310px; overflow-y: auto; padding: 20px 16px; background: #f7f8f0f5; border: 1px solid white; border-radius: 20px; box-shadow: 0 12px 70px #243f3526; display: none; backdrop-filter: blur(20px); }
+.immersive.panel-open .reading-sidebar { display: block; }
+.panel-close { position: fixed; z-index: 21; right: 37px; top: 108px; background: #eff2e4; width: 32px; height: 32px; }
+.immersive .focus-panel { box-shadow: none; padding-top: 28px; }
+.immersive .local-note { margin-bottom: 8px; }
+.immersive .toast { bottom: 210px; }
+.immersive .app-dialog { z-index: 50; }
+.weather-button { width: 30px; height: 30px; margin-left: -12px; flex: none; color: #496254; }
+.weather-button[data-enabled=true] { background: #e6ebdb; color: #2e5444; }
+.weather-button[data-condition=sun] { color: #906128; }
+.weather-button svg { width: 19px; height: 19px; }
+.weather-panel { position: absolute; top: calc(100% + 7px); left: 0; width: max-content; max-width: min(262px, 80vw); padding: 13px 15px; border: 1px solid #ffffffb0; border-radius: 13px; background: #f7f8eff5; box-shadow: 0 14px 36px #263e3524; }
+.weather-switch { display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 13px; font-weight: 650; }
+.weather-switch input { width: 16px; height: 16px; accent-color: #427456; }
+.weather-panel p { font-size: 12px; margin: 8px 0 2px; }
+.weather-panel small { font-size: 10px; color: var(--color-muted); }
+.avatar-options { display: grid; gap: 10px; }
+.avatar-options button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; text-align: left; }
+.avatar-options button[aria-pressed=true] { border-color: #58816b; background: #e8eee3; }
+.avatar-option-label { display: grid; gap: 3px; }
+.avatar-option-label small { color: var(--color-muted); }
+.avatar-swatch { border-radius: 9px; width: 28px; height: 28px; background: #3e715b; flex: none; }
+[data-avatar=poet] .avatar-swatch { background: #49686e; }
+[data-avatar=scribe] .avatar-swatch { background: #a26665; }
+.scene-failure { position: absolute; inset: 30% 10% auto; padding: 32px; max-width: 600px; margin: auto; background: #f7f8f0; border-radius: 20px; text-align: center; }
+@media (max-width: 799px) {
+  .immersive .site-header { inset: 12px 12px auto; height: 56px; padding: 0 14px; border-radius: 14px; }
+  .immersive .brand-name { font-size: 23px; }.immersive .brand-name > span { display: none; }
+  .immersive .site-header nav { gap: 12px; }.immersive .nav-button { font-size: 12px; padding: 14px 0; white-space: nowrap; }
+  .immersive .stage-toolbar { top: 80px; left: 12px; padding: 9px 12px; gap: 12px; }.immersive .room-heading > div > span { display: none; }.immersive .room-symbol { display: none; }
+  .weather-button { margin-left: -6px; }
+  .world-help { top: 138px; right: 50%; transform: translateX(50%); white-space: nowrap; font-size: 11px; padding: 7px 12px; }
+  .world-intro { top: 195px; left: 24px; }.world-intro h1 { font-size: 25px; max-width: 220px; }.world-intro p { font-size: 12px; max-width: 200px; }
+  .world-dock { bottom: max(16px, env(safe-area-inset-bottom)); padding: 6px 8px; gap: 0; width: min(calc(100% - 24px), 440px); justify-content: space-around; border-radius: 22px; }
+  .world-dock button { min-width: 0; padding: 8px 12px; font-size: 11px; }.world-status { bottom: 99px; font-size: 10px; }
+  #world-room-counts li { grid-template-columns: auto auto; gap: 0 8px; padding: 2px 5px; }
+  #world-room-counts small { grid-column: 1 / -1; }
+  .context-action { bottom: 241px; padding: 10px 22px; font-size: 14px; }.avatar-label { font-size: 10px; padding: 3px 8px; }
+  .immersive .reading-sidebar { top: 80px; bottom: 12px; right: 12px; width: min(330px, calc(100% - 24px)); padding: 14px; }.panel-close { right: 26px; top: 89px; }
+  .immersive .toast { width: max-content; max-width: calc(100% - 24px); font-size: 13px; }
+}

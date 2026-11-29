@@ -1,0 +1,14 @@
+{
+  "name": "lamplit-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": { "three": "0.187.0" },
+  "scripts": {
+    "dev": "node src/server/adapters/node.js",
+    "start": "node src/server/adapters/node.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js"
+  }
+}

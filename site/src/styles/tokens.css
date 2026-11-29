@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --color-canvas: #f7f8f4;
+  --color-surface: #fff;
+  --color-ink: #243f35;
+  --color-muted: #647369;
+  --color-primary: #32654e;
+  --color-primary-hover: #254f3b;
+  --color-primary-soft: #e8f0e7;
+  --color-accent: #d7aa59;
+  --color-line: #dfe6dd;
+  --color-scene: #e9efe5;
+  --color-danger: #a23f35;
+  --font-body: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-display: 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-scene: 24px;
+  --shadow-panel: 0 8px 32px #243f3507;
+  --shadow-dialog: 0 24px 90px #1c302a30;
+}

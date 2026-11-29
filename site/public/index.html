@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#32654e">
+  <meta name="description" content="一座一直亮着灯的在线图书馆。选个安静座位，和陌生人一起读书。">
+  <title>灯下 · 在线图书馆</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+  <link rel="stylesheet" href="/src/styles/immersive.css">
+  <script type="module" src="/src/client/app.js"></script>
+</head>
+<body class="immersive">
+  <a class="skip-link" href="#main">跳到阅览室</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="灯下图书馆首页"><span class="brand-mark" data-icon="lamp"></span><span class="brand-name">灯下<span>在线图书馆</span></span></a>
+    <nav aria-label="主导航"><span class="nav-current">阅览室</span><button class="nav-button" id="history-open">阅读足迹</button><button class="nav-button" id="avatar-open">个人形象</button><button class="nav-button" id="about-open">关于灯下</button></nav>
+    <div class="header-note"><span data-icon="moon"></span><span>给忙碌的日子，留一点空白</span></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="阅览室选择">
+      <div class="side-heading"><span>找个喜欢的角落</span><span data-icon="leaf"></span></div>
+      <div id="room-options" class="room-options"></div>
+      <div class="library-note"><span class="note-line"></span><p>这里没有需要回复的消息，<br>只有和你一起翻书的人。</p><span class="small-book" data-icon="book-open"></span></div>
+      <div class="reader-card"><span class="reader-avatar" data-icon="user"></span><div><span id="reader-name">正在入馆</span><small>很高兴，今晚你也在</small></div></div>
+    </aside>
+    <main id="main" class="main-area">
+      <section class="welcome"><div><div class="welcome-date" id="date-label"></div><h1>今晚，给自己留一盏灯。</h1><p>不必交谈，坐下来，读几页喜欢的书。</p></div><button class="icon-button share-button" id="share-button" aria-label="分享当前阅览室"><span data-icon="share"></span></button></section>
+      <section class="room-stage" aria-labelledby="room-title">
+        <div class="stage-toolbar">
+          <div class="room-heading"><span class="room-symbol" data-icon="cloud-rain"></span><div><h2 id="room-title">雨窗阅览室</h2><span id="room-description">窗外有雨，心里有晴</span></div></div>
+          <div class="connection-state" id="connection-state" role="status"><span class="status-dot"></span><span id="connection-label">正在连接</span></div>
+          <button id="weather-button" class="icon-button weather-button" type="button" aria-label="访问地天气" aria-expanded="false" aria-controls="weather-panel"><span data-icon="cloud"></span></button>
+          <div id="weather-panel" class="weather-panel" hidden>
+            <label class="weather-switch"><span>访问地天气</span><input id="weather-switch" type="checkbox" role="switch"></label>
+            <p id="weather-report" role="status"></p>
+            <small>按访问 IP 估算城市 · <a href="https://open-meteo.com/">Open-Meteo</a></small>
+          </div>
+        </div>
+        <div id="library-scene" class="library-scene" data-room="rain"><div id="scene-art" class="scene-art" aria-hidden="true"></div><div id="scene-seats" class="scene-seats" role="group" aria-label="选择阅览座位"></div><span class="scene-caption">一个安静的角落，刚刚好。</span></div>
+        <div class="stage-footer"><div class="seat-legend"><span><i class="legend-empty"></i>空位</span><span><i class="legend-occupied"></i>有人在读</span><span><i class="legend-self"></i>我的座位</span></div><button class="text-button" id="quiet-button"><span data-icon="expand"></span>沉浸阅读</button></div>
+      </section>
+      <div class="under-scene"><div class="seat-hint"><span data-icon="armchair"></span><div><strong id="seat-status">选一个座位，开启今晚的阅读</strong><span id="online-detail">正在查看阅览室</span></div></div></div>
+      <div class="gentle-note"><span data-icon="spark"></span><span>读得慢一点也没关系。每一页，都算数。</span><span class="note-brand">灯下 · 每天都开馆</span></div>
+    </main>
+    <aside class="reading-sidebar" aria-label="阅读控制">
+      <section class="focus-panel"><div class="panel-heading"><h2>这一刻，属于阅读</h2><span data-icon="coffee"></span></div><div class="duration-options" role="group" aria-label="阅读时长"><button data-duration="25" aria-pressed="true">25 分钟</button><button data-duration="45" aria-pressed="false">45 分钟</button><button data-duration="60" aria-pressed="false">60 分钟</button></div><div class="timer-display"><svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="ring-track" cx="100" cy="100" r="89"/><circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="89"/></svg><div class="timer-value"><span id="timer-value">25:00</span><span id="timer-caption">让心慢慢安静下来</span></div></div><label class="field-label" for="book-title">今天想读什么？<span>选填</span></label><div class="book-input"><span data-icon="book"></span><input id="book-title" maxlength="80" placeholder="写下书名或今晚的小目标" autocomplete="off"></div><button class="button button-primary start-button" id="timer-start" disabled><span data-icon="play"></span><span id="start-label">先选一个座位</span></button><button class="text-button finish-button" id="timer-finish" hidden>结束本次阅读</button><p class="focus-note">把手机放远一点，让故事离你近一点。</p></section>
+      <section class="sound-panel"><div class="panel-heading"><h2>听见安静</h2><button class="icon-button" id="mute-button" aria-label="开启环境音"><span data-icon="volume-off"></span></button></div><div class="sound-options"><button data-sound="rain" aria-pressed="false"><span data-icon="cloud-rain"></span><span>窗外雨声</span></button><button data-sound="forest" aria-pressed="false"><span data-icon="leaf"></span><span>林间微风</span></button><button data-sound="fire" aria-pressed="false"><span data-icon="flame"></span><span>壁炉轻响</span></button><button id="footsteps-toggle" aria-pressed="true"><span data-icon="footprints"></span><span>脚步声</span></button></div><label class="volume-control"><span data-icon="volume-off"></span><input id="volume" type="range" min="0" max="100" value="0" disabled aria-label="环境音音量"><span id="volume-label">已关闭</span></label><p class="sound-note">声音已关闭，开启后恢复上次音量</p></section>
+      <section class="today-panel"><span class="today-icon" data-icon="book-open"></span><div><span>今天在灯下</span><strong><span id="today-minutes">0</span><small> 分钟</small></strong></div><button class="icon-button" id="today-history" aria-label="查看阅读记录"><span data-icon="calendar"></span></button></section>
+      <p class="local-note"><span data-icon="lock"></span>阅读足迹只保存在这台设备</p>
+    </aside>
+  </div>
+  <div class="world-intro"><span class="intro-rule"></span><span>灯下校园</span><h1>沿着光，走进书里的时光。</h1><p>点击前方的空地，开始一段安静的旅程。</p></div>
+  <div class="world-help" id="world-help"><span data-icon="user"></span><span>点击地面行走 · 拖动环顾 · WASD 移动</span></div>
+  <div id="world-status" class="world-status"><ul id="world-room-counts" aria-label="场馆人数与座位"></ul><span id="world-status-message" role="status">正在准备校园</span></div>
+  <button id="context-action" class="button button-primary context-action" hidden>坐下阅读</button>
+  <nav class="world-dock" aria-label="场景操作"><button id="auto-seat" disabled><span data-icon="spark"></span><span id="auto-seat-label">为我选座</span></button><button id="world-guide"><span data-icon="armchair"></span><span>寻找座位</span></button><button id="reading-toggle"><span data-icon="book-open"></span><span>阅读时光</span></button><button id="sound-toggle"><span data-icon="volume"></span><span>环境声音</span></button><button id="world-history"><span data-icon="calendar"></span><span>阅读足迹</span></button></nav>
+  <button id="panel-close" class="icon-button panel-close" aria-label="收起阅读面板" hidden><span data-icon="close"></span></button>
+  <button id="quiet-exit" class="button button-secondary quiet-exit" hidden><span data-icon="shrink"></span>退出沉浸</button>
+  <dialog id="app-dialog" class="app-dialog"><button class="icon-button dialog-close" id="dialog-close" aria-label="关闭弹窗"><span data-icon="close"></span></button><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <span class="sr-only" id="announcement" role="status" aria-live="polite"></span>
+</body>
+</html>
